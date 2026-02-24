@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <!-- Optional Bootstrap -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+
+<h2>Your Shortened URLs</h2>
+
+
+<!--  URL INPUT FORM -->
+<form action="/url" method="POST" class="mb-4 mt-3">
+    <div class="input-group">
+        <input 
+            type="text" 
+            name="url" 
+            class="form-control" 
+            placeholder="Enter a URL to shorten..." 
+            required
+        >
+        <button type="submit" class="btn btn-primary">Shorten</button>
+    </div>
+</form>
+
+
+<!--  URL TABLE -->
+<table class="table table-bordered table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Short ID</th>
+            <th>Redirect URL</th>
+            <th>Visits</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <% if (urls.length === 0) { %>
+            <tr>
+                <td colspan="4" class="text-center">No URLs Found</td>
+            </tr>
+        <% } %>
+
+        <% urls.forEach(url => { %>
+            <tr>
+                <td>
+                    <a href="/url/<%= url.shortId %>" target="_blank">
+                        <%= url.shortId %>
+                    </a>
+                </td>
+
+                <td>
+                    <a href="<%= url.redirectUrl %>" target="_blank">
+                        <%= url.redirectUrl %>
+                    </a>
+                </td>
+
+                <td><%= url.visitHistory.length %></td>
+
+                <td>
+                    <%= new Date(url.createdAt).toLocaleString() %>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
