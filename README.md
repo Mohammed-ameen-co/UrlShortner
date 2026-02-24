@@ -149,5 +149,5 @@ This project was built for practice and learning backend fundamentals including:
 
 ## Author
 
-Aameen Rangrej  
+Ameen Rangrej  
 Backend Developer (Learning Phase)
